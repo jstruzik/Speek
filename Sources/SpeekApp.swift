@@ -106,6 +106,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
 
             // Close progress window after loading (whether download was needed or not)
             await MainActor.run {
+                self.updateMenu()
                 // Close any windows with "Speek" in the title (the setup window)
                 for window in NSApp.windows {
                     if window.title.contains("Speek") || window.identifier?.rawValue == "progress" {
